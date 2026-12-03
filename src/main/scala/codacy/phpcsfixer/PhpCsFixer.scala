@@ -166,7 +166,9 @@ object PhpCsFixer extends Tool {
          // Without a config file or --rules, php-cs-fixer >= 3.9x drops into an interactive setup wizard
          // and writes a `.php-cs-fixer.dist.php` into the analyzed directory. --no-interaction makes it
          // fall back to its built-in default ruleset instead, with no side effects on /src.
-         "--no-interaction"
+         "--no-interaction",
+         // Without it, php-cs-fixer >= 3.94 runs one worker per node CPU (pods have no CPU limit), multiplying memory.
+         "--sequential"
     ) ++ configFlags ++ filesToLint
   }
 
