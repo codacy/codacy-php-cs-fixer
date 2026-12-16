@@ -66,6 +66,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+# The php image has no php.ini, so assert() stays on and php-cs-fixer's internal assertions fail whole runs
+RUN echo "zend.assertions=-1" > "$PHP_INI_DIR/conf.d/zz-codacy.ini"
+
 # Install Composer and packages
 RUN curl -sS https://getcomposer.org/installer | php
 COPY composer.* ${COMPOSER_HOME}
